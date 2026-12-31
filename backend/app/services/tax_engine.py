@@ -176,9 +176,7 @@ def simulate_pph_final(
             )
         )
 
-    remaining_quota = (
-        max(OP_EXEMPT_THRESHOLD - cumulative, 0) if taxpayer_type == "OP" else 0
-    )
+    remaining_quota = max(OP_EXEMPT_THRESHOLD - cumulative, 0) if taxpayer_type == "OP" else 0
     exemption_draft = (
         _build_exemption_letter(year, cumulative)
         if taxpayer_type == "OP" and cumulative <= OP_EXEMPT_THRESHOLD

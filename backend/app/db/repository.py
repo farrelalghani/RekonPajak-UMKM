@@ -1,7 +1,7 @@
 """ACID Double-Entry Ledger repository with Neon PostgreSQL & in-memory fallback."""
 
-from datetime import date
 import uuid
+from datetime import date
 
 from sqlalchemy import select
 

@@ -1,8 +1,8 @@
 """Double-entry ledger and SAK EMKM report schemas."""
 
+import uuid
 from datetime import date
 from typing import Literal
-import uuid
 
 from pydantic import BaseModel, Field
 

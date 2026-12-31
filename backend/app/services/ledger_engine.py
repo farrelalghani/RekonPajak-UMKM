@@ -1,9 +1,9 @@
 """Double-entry ledger validation, immutable reversal, and SAK EMKM report builders."""
 
+import uuid
 from dataclasses import dataclass
 from datetime import date
 from typing import Literal
-import uuid
 
 AccountType = Literal["ASSET", "LIABILITY", "EQUITY", "REVENUE", "EXPENSE"]
 
@@ -175,10 +175,7 @@ def compute_trial_balance(
     for acc in sorted(accounts, key=lambda item: item.code):
         dr = debit_map.get(acc.id, 0)
         cr = credit_map.get(acc.id, 0)
-        if acc.type in {"ASSET", "EXPENSE"}:
-            balance = dr - cr
-        else:
-            balance = cr - dr
+        balance = dr - cr if acc.type in {"ASSET", "EXPENSE"} else cr - dr
         total_debit += dr
         total_credit += cr
         rows.append(
