@@ -1,0 +1,22 @@
+[project]
+name = "rekonpajak-backend"
+version = "1.0.0"
+description = "Backend API RekonPajak UMKM — PPh Final 0.5% Tax Engine & Immutable Double-Entry Ledger SAK EMKM"
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/services/tax_engine.py" = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
